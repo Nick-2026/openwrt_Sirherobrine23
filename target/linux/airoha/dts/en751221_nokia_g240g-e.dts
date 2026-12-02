@@ -283,6 +283,11 @@
 
 	leds = <&pon_led>, <&pon_los>;
 	led-names = "fiber", "los";
+
+	nvmem-cells = <&macaddr_ri_3e 0>;
+	nvmem-cell-names = "mac-address";
+
+	openwrt,netdev-name = "pon0";
 };
 
 &eth {
@@ -294,15 +299,6 @@
 
 	nvmem-cells = <&macaddr_ri_3e 0>;
 	nvmem-cell-names = "mac-address";
-};
-
-&gdm2_pon {
-	status = "okay";
-
-	nvmem-cells = <&macaddr_ri_3e 0>;
-	nvmem-cell-names = "mac-address";
-
-	openwrt,netdev-name = "pon0";
 };
 
 &switch0 {
